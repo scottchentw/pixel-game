@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getAvatarUrl } from '../utils/dicebear';
 
@@ -31,12 +31,16 @@ const Game: React.FC = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [answers, setAnswers] = useState<AnswerRecord[]>([]);
     const [loadingMsg, setLoadingMsg] = useState('FETCHING DATA...');
+    const fetchedRef = useRef(false);
 
     useEffect(() => {
         if (!userId) {
             navigate('/');
             return;
         }
+
+        if (fetchedRef.current) return;
+        fetchedRef.current = true;
 
         const fetchQuestions = async () => {
             if (!GAS_URL) {
