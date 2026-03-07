@@ -87,3 +87,12 @@ VITE_QUESTION_COUNT=5
 - **Google Apps Script** (Backend/API)
 - **Google Sheets** (Database)
 - **DiceBear API** (Avatar generation)
+
+## ✨ 功能特色
+
+1. **首頁** - 玩家輸入名字開始遊戲
+2. **問答遊戲** - 回答多道問題（題目數量可配置），每題有 A/B/C/D 四個選項
+3. **結果頁面** - 顯示分數，判斷是否通過（需達到設定門檻）
+4. **像素風格 UI** - 採用 2000 年代街機風格的視覺設計
+5. **頭像系統** - 使用 DiceBear API 產生遊戲角色頭像
+6. **Google Apps Script 整合** - 題目從 Google Sheet 透過 GAS API 獲取
